@@ -55,7 +55,7 @@ struct ContentView: View {
                     ContentUnavailableView(
                         "Kitchen's stocked",
                         systemImage: "cart",
-                        description: Text("Add things as you notice they're running out, or say “Hey Siri, add to Groceries”.")
+                        description: Text("Add things as you notice they're running out, or say “Hey Siri, add eggs with Pantry”.")
                     )
                     .listRowBackground(Color.clear)
                 }
@@ -105,6 +105,10 @@ struct ContentView: View {
                 }
             }
             .sensoryFeedback(.success, trigger: addedCount)
+            // Teach Siri the current item names so "Add eggs with Pantry" works.
+            .task(id: items.count) {
+                KitchenListShortcuts.updateAppShortcutParameters()
+            }
         }
     }
 
