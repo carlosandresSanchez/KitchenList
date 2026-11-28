@@ -3,6 +3,13 @@ import SwiftData
 
 @main
 struct KitchenListApp: App {
+    init() {
+        // SwiftUI has no modifier for the navigation title color, so set it once here.
+        let blue = UIColor(named: "AccentColor") ?? .systemBlue
+        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: blue]
+        UINavigationBar.appearance().titleTextAttributes = [.foregroundColor: blue]
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

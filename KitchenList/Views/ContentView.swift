@@ -46,6 +46,7 @@ struct ContentView: View {
                             .textInputAutocapitalization(.sentences)
                             .onSubmit(addDraft)
                     }
+                    .listRowBackground(Color.rowBackground)
                 } footer: {
                     Text("Tip: add several at once with commas, e.g. “milk, eggs, cilantro”.")
                 }
@@ -63,8 +64,10 @@ struct ContentView: View {
                     Section {
                         ForEach(aisle.items) { ItemRow(item: $0) }
                             .onDelete { offsets in delete(offsets.map { aisle.items[$0] }) }
+                            .listRowBackground(Color.rowBackground)
                     } header: {
                         Label(aisle.category.title, systemImage: aisle.category.symbol)
+                            .foregroundStyle(.tint)
                     }
                 }
 
@@ -72,11 +75,22 @@ struct ContentView: View {
                     Section {
                         ForEach(inCart) { ItemRow(item: $0) }
                             .onDelete { offsets in delete(offsets.map { inCart[$0] }) }
+                            .listRowBackground(Color.rowBackground)
                     } header: {
                         Label("In the cart", systemImage: "cart.fill")
+                            .foregroundStyle(.tint)
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(
+                LinearGradient(
+                    colors: [.listBackgroundTop, .listBackground],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .ignoresSafeArea()
+            )
             .navigationTitle("Groceries")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

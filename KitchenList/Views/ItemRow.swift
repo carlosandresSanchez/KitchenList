@@ -11,7 +11,7 @@ struct ItemRow: View {
             HStack(spacing: 12) {
                 Image(systemName: item.isPurchased ? "checkmark.circle.fill" : "circle")
                     .font(.title3)
-                    .foregroundStyle(item.isPurchased ? Color.green : Color.secondary)
+                    .foregroundStyle(item.isPurchased ? Color.accentColor : Color.secondary)
                     .contentTransition(.symbolEffect(.replace))
                 Text(item.name)
                     .strikethrough(item.isPurchased)
